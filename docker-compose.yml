@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: ucarlar_sqlserver
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=Ucarlar.2026_Secure
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    restart: unless-stopped
+
+  mongodb:
+    image: mongo:6.0
+    container_name: ucarlar_mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    restart: unless-stopped
+
+volumes:
+  sqlserver_data:
+  mongodb_data:
